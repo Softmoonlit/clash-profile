@@ -2,10 +2,10 @@
   name: 默认
   generalConfig:
     mode: rule
-    ipv6: false
+    ipv6: true
     mixed-port: 20112
-    allow-lan: false
-    log-level: warning
+    allow-lan: true
+    log-level: info
     interface-name: ""
   advancedConfig:
     port: 0
@@ -14,7 +14,7 @@
     external-controller: 127.0.0.1:20113
     external-ui: ""
     keep-alive-interval: 30
-    find-process-mode: strict
+    find-process-mode: always
     external-controller-tls: ""
     external-ui-name: ""
     external-ui-url: ""
@@ -58,6 +58,7 @@
     mtu: 0
     strict-route: true
     endpoint-independent-nat: false
+    dns-mode: ""
   dnsConfig:
     enable: true
     listen: ""
@@ -71,13 +72,13 @@
       - https://dns.google/dns-query#节点
       - https://cloudflare-dns.com/dns-query#节点
     direct-nameserver:
-      - https://dns.alidns.com/dns-query
+      - 223.5.5.5
+      - 119.29.29.29
     proxy-server-nameserver:
-      - https://dns.alidns.com/dns-query
+      - 223.5.5.5
+      - 119.29.29.29
     nameserver-policy:
       rule-set:GEOSITE-Private: system
-      rule-set:GEOSITE-CN: https://dns.alidns.com/dns-query
-      rule-set:geolocation-!cn: https://dns.google/dns-query#节点
     enhanced-mode: redir-host
     fake-ip-range: 198.18.0.1/16
     fake-ip-range6: fc00::/18
@@ -106,12 +107,23 @@
     - id: ID_cu0sfowh
       name: 谷歌
       type: select
-      proxies: []
+      proxies:
+        - id: ID_8z009w24
+          type: Built-In
+          name: edt2
+        - id: ID_t3rps3fy
+          type: Built-In
+          name: 自动-edt2
+        - id: outbound-urltest
+          type: Built-In
+          name: " 自动-flybit"
+        - id: ID_c6gmdahs
+          type: Built-In
+          name: flybit
       url: https://www.gstatic.com/generate_204
       interval: 300
       strategy: consistent-hashing
-      use:
-        - ID_1ad5xpn8
+      use: []
       tolerance: 150
       lazy: true
       disable-udp: false
@@ -217,6 +229,9 @@
         - id: outbound-select
           type: Built-In
           name: 节点
+        - id: ID_cu0sfowh
+          type: Built-In
+          name: 谷歌
       url: ""
       interval: 600
       strategy: consistent-hashing
@@ -253,6 +268,18 @@
       ruleset-format: yaml
       ruleset-proxy: ""
       ruleset-interval: 0
+    - id: ID_tf18c3k7
+      type: RULE-SET
+      enable: true
+      payload: proxy
+      proxy: outbound-select
+      no-resolve: false
+      ruleset-type: file
+      ruleset-name: ""
+      ruleset-behavior: domain
+      ruleset-format: mrs
+      ruleset-proxy: ""
+      ruleset-interval: 0
     - id: ID_rlk0s796
       type: RULE-SET
       enable: true
@@ -260,6 +287,18 @@
       proxy: ID_cu0sfowh
       no-resolve: false
       ruleset-name: google-geosite.mrs
+      ruleset-type: http
+      ruleset-behavior: domain
+      ruleset-format: mrs
+      ruleset-proxy: ""
+      ruleset-interval: 0
+    - id: ID_2pesdaid
+      type: RULE-SET
+      enable: true
+      payload: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cloudflare.mrs
+      proxy: DIRECT
+      no-resolve: false
+      ruleset-name: cloudflare-geosite.mrs
       ruleset-type: http
       ruleset-behavior: domain
       ruleset-format: mrs
@@ -286,6 +325,30 @@
       ruleset-name: microsoft-geosite.mrs
       ruleset-type: http
       ruleset-behavior: domain
+      ruleset-format: mrs
+      ruleset-proxy: ""
+      ruleset-interval: 0
+    - id: ID_jfgzbgpn
+      type: RULE-SET
+      enable: true
+      payload: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs
+      proxy: outbound-select
+      no-resolve: false
+      ruleset-name: steam-geosite.mrs
+      ruleset-type: http
+      ruleset-behavior: domain
+      ruleset-format: mrs
+      ruleset-proxy: ""
+      ruleset-interval: 0
+    - id: ID_pgpd2enj
+      type: RULE-SET
+      enable: true
+      payload: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cloudflare.mrs
+      proxy: DIRECT
+      no-resolve: true
+      ruleset-name: cloudflare-geoip.mrs
+      ruleset-type: http
+      ruleset-behavior: ipcidr
       ruleset-format: mrs
       ruleset-proxy: ""
       ruleset-interval: 0
