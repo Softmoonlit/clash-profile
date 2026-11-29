@@ -1,0 +1,82 @@
+# 供 GUI_for_Clash.ini 使用的 Mihomo 基础模板。
+# 节点和代理组由订阅转换后端生成，规则顺序由 INI 定义。
+# 仅迁移代理组和分流规则，其余参数由 edgetunnel 和 GUI.for.Clash 处理。
+mode: rule
+proxies: []
+proxy-groups: []
+rules: []
+
+# 沿用原配置的远程 MRS 数据源，统一每天更新一次。
+rule-providers:
+  google-geosite:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
+    path: ./ruleset/google-geosite.mrs
+    interval: 86400
+    proxy: 谷歌
+  github-geosite:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs
+    path: ./ruleset/github-geosite.mrs
+    interval: 86400
+    proxy: 谷歌
+  microsoft-geosite:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs
+    path: ./ruleset/microsoft-geosite.mrs
+    interval: 86400
+    proxy: DIRECT
+  google-geoip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs
+    path: ./ruleset/google-geoip.mrs
+    interval: 86400
+    proxy: 谷歌
+  GEOSITE-Private:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
+    path: ./ruleset/private-geosite.mrs
+    interval: 86400
+    proxy: 美国
+  GEOSITE-CN:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
+    path: ./ruleset/cn-geosite.mrs
+    interval: 86400
+    proxy: 美国
+  GEOIP-Private:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
+    path: ./ruleset/private-geoip.mrs
+    interval: 86400
+    proxy: 美国
+  GEOIP-CN:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
+    path: ./ruleset/cn-geoip.mrs
+    interval: 86400
+    proxy: 美国
+  geolocation-!cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs
+    path: ./ruleset/geolocation-not-cn.mrs
+    interval: 86400
+    proxy: 手动选择
