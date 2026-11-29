@@ -1,10 +1,39 @@
 # 供 GUI_for_Clash.ini 使用的 Mihomo 基础模板。
 # 节点和代理组由订阅转换后端生成，规则顺序由 INI 定义。
-# 仅迁移代理组和分流规则，其余参数由 edgetunnel 和 GUI.for.Clash 处理。
+# 显式定义 DNS，避免 edgetunnel 注入依赖本地 GeoIP 数据的 fallback 配置。
 mode: rule
 proxies: []
 proxy-groups: []
 rules: []
+
+dns:
+  enable: true
+  ipv6: false
+  use-hosts: true
+  use-system-hosts: true
+  enhanced-mode: redir-host
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.google/dns-query#节点
+    - https://cloudflare-dns.com/dns-query#节点
+  direct-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver-policy:
+    rule-set:GEOSITE-Private: system
+  fallback: []
+  fallback-filter:
+    geoip: false
+    geoip-code: CN
+    # 显式清空 GUI 默认的 gfw 分类，避免额外加载 geosite.dat。
+    geosite: []
+    ipcidr: []
+    domain: []
 
 # 沿用原配置的远程 MRS 数据源，统一每天更新一次。
 rule-providers:
@@ -79,4 +108,4 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs
     path: ./ruleset/geolocation-not-cn.mrs
     interval: 86400
-    proxy: 手动选择
+    proxy: 节点
