@@ -2,6 +2,9 @@
 # 节点和代理组由订阅转换后端生成，规则顺序由 INI 定义。
 # 显式定义 DNS，避免 edgetunnel 注入依赖本地 GeoIP 数据的 fallback 配置。
 mode: rule
+# 并发尝试域名解析得到的多个地址，并始终查找连接对应的进程。
+tcp-concurrent: true
+find-process-mode: always
 proxies: []
 proxy-groups: []
 rules: []
@@ -44,7 +47,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
     path: ./ruleset/google-geosite.mrs
     interval: 86400
-    proxy: 谷歌
+    proxy: DIRECT
   github-geosite:
     type: http
     behavior: domain
@@ -52,7 +55,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs
     path: ./ruleset/github-geosite.mrs
     interval: 86400
-    proxy: 谷歌
+    proxy: DIRECT
   microsoft-geosite:
     type: http
     behavior: domain
@@ -68,7 +71,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs
     path: ./ruleset/google-geoip.mrs
     interval: 86400
-    proxy: 谷歌
+    proxy: DIRECT
   GEOSITE-Private:
     type: http
     behavior: domain
@@ -76,7 +79,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
     path: ./ruleset/private-geosite.mrs
     interval: 86400
-    proxy: 美国
+    proxy: DIRECT
   GEOSITE-CN:
     type: http
     behavior: domain
@@ -84,7 +87,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
     path: ./ruleset/cn-geosite.mrs
     interval: 86400
-    proxy: 美国
+    proxy: DIRECT
   GEOIP-Private:
     type: http
     behavior: ipcidr
@@ -92,7 +95,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
     path: ./ruleset/private-geoip.mrs
     interval: 86400
-    proxy: 美国
+    proxy: DIRECT
   GEOIP-CN:
     type: http
     behavior: ipcidr
@@ -100,7 +103,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
     path: ./ruleset/cn-geoip.mrs
     interval: 86400
-    proxy: 美国
+    proxy: DIRECT
   geolocation-!cn:
     type: http
     behavior: domain
@@ -108,4 +111,4 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs
     path: ./ruleset/geolocation-not-cn.mrs
     interval: 86400
-    proxy: 节点
+    proxy: DIRECT
