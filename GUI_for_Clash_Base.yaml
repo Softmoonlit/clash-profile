@@ -45,7 +45,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs
     path: ./ruleset/github-geosite.mrs
     interval: 86400
-    proxy: DIRECT
+    proxy: 默认代理
   microsoft-geosite:
     type: http
     behavior: domain
@@ -53,7 +53,23 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs
     path: ./ruleset/microsoft-geosite.mrs
     interval: 86400
-    proxy: DIRECT
+    proxy: 默认代理
+  cloudflare-geosite:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cloudflare.mrs
+    path: ./ruleset/cloudflare-geosite.mrs
+    interval: 86400
+    proxy: 默认代理
+  cloudflare-geoip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cloudflare.mrs
+    path: ./ruleset/cloudflare-geoip.mrs
+    interval: 86400
+    proxy: 默认代理
   GEOSITE-CN:
     type: http
     behavior: domain
@@ -61,7 +77,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
     path: ./ruleset/cn-geosite.mrs
     interval: 86400
-    proxy: DIRECT
+    proxy: 默认代理
   GEOIP-CN:
     type: http
     behavior: ipcidr
@@ -69,7 +85,7 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
     path: ./ruleset/cn-geoip.mrs
     interval: 86400
-    proxy: DIRECT
+    proxy: 默认代理
   geolocation-!cn:
     type: http
     behavior: domain
@@ -77,4 +93,4 @@ rule-providers:
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs
     path: ./ruleset/geolocation-not-cn.mrs
     interval: 86400
-    proxy: DIRECT
+    proxy: 默认代理
