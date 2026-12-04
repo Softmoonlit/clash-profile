@@ -19,17 +19,14 @@ dns:
     - 223.5.5.5
     - 119.29.29.29
   nameserver:
-    - https://dns.google/dns-query#常规代理|低调使用
-    - https://cloudflare-dns.com/dns-query#常规代理|低调使用
+    - https://dns.google/dns-query#默认代理
+    - https://cloudflare-dns.com/dns-query#默认代理
   direct-nameserver:
     - 223.5.5.5
     - 119.29.29.29
   proxy-server-nameserver:
     - 223.5.5.5
     - 119.29.29.29
-  # 私有域名交给系统 DNS，便于使用本地网络的解析结果。
-  nameserver-policy:
-    rule-set:GEOSITE-Private: system
   fallback: []
   fallback-filter:
     geoip: false
@@ -41,30 +38,6 @@ dns:
 
 # 沿用原配置的远程 MRS 数据源，统一每天更新一次。
 rule-providers:
-  GEOSITE-Private:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
-    path: ./ruleset/private-geosite.mrs
-    interval: 86400
-    proxy: DIRECT
-  GEOIP-Private:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
-    path: ./ruleset/private-geoip.mrs
-    interval: 86400
-    proxy: DIRECT
-  google-geosite:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
-    path: ./ruleset/google-geosite.mrs
-    interval: 86400
-    proxy: DIRECT
   github-geosite:
     type: http
     behavior: domain
@@ -79,14 +52,6 @@ rule-providers:
     format: mrs
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs
     path: ./ruleset/microsoft-geosite.mrs
-    interval: 86400
-    proxy: DIRECT
-  google-geoip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs
-    path: ./ruleset/google-geoip.mrs
     interval: 86400
     proxy: DIRECT
   GEOSITE-CN:
